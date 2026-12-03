@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chainspell — the word game with a chain reaction</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>">
+<style>
+  :root {
+    --ink: #f4ead8;
+    --ink-dim: #b8ab90;
+    --paper: #1d1712;
+    --panel: #2a211a;
+    --tile: #3a2d20;
+    --tile-edge: #57432c;
+    --accent: #ffb340;
+    --accent-ink: #2a1a05;
+    --chain: #7ee0a3;
+    --danger: #ff7a6b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: radial-gradient(1200px 700px at 50% -10%, #3d2c1c 0%, var(--paper) 60%);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    display: flex; justify-content: center;
+    padding: 18px 12px 30px;
+  }
+  #app { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 10px; position: relative; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .hud { display: flex; gap: 10px; }
+  .hud-box { flex: 1; background: var(--panel); border: 1px solid var(--tile-edge); border-radius: 10px; padding: 6px 12px; text-align: center; }
+  .hud-label { font-size: 11px; letter-spacing: 2px; color: var(--ink-dim); }
+  .hud-score { font-size: 30px; font-weight: bold; color: var(--accent); line-height: 1.1; }
+  .hud-value { font-size: 15px; line-height: 1.35; }
+
+  .timebar { height: 10px; background: #120e0a; border-radius: 6px; overflow: hidden; border: 1px solid var(--tile-edge); }
+  .timebar-fill { height: 100%; background: linear-gradient(90deg, #7ee0a3, #ffb340); transition: width 0.12s linear; }
+  .timebar-fill.time-low { background: var(--danger); }
+
+  .chain-banner { text-align: center; font-size: 17px; padding: 8px 10px; border-radius: 10px; background: var(--panel); border: 1px dashed var(--tile-edge); }
+  .chain-banner.chain-live { border: 1px solid var(--chain); color: var(--chain); font-weight: bold; }
+
+  .current-word { text-align: center; font-size: 34px; font-weight: bold; letter-spacing: 6px; min-height: 42px; color: var(--ink); }
+  .current-word.word-ready { color: var(--accent); }
+  .message { text-align: center; font-size: 14.5px; color: var(--ink-dim); min-height: 20px; font-style: italic; }
+
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .tile {
+    position: relative; aspect-ratio: 1 / 1; border-radius: 14px; cursor: pointer;
+    background: linear-gradient(160deg, #46351f, var(--tile));
+    border: 2px solid var(--tile-edge); color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 0 #171008; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+  }
+  .tile:hover { border-color: var(--accent); }
+  .tile-letter { font-size: 40px; font-weight: bold; }
+  .tile-value { position: absolute; right: 8px; bottom: 5px; font-size: 13px; color: var(--ink-dim); }
+  .tile-chain { border-color: #4d7a5c; }
+  .tile-picked { background: linear-gradient(160deg, #8a5a17, #6e4510); border-color: var(--accent); }
+  .tile-tail { outline: 3px solid var(--chain); outline-offset: 1px; }
+
+  .controls { display: flex; gap: 10px; justify-content: center; }
+  .btn {
+    font-family: inherit; font-size: 16px; padding: 10px 18px; border-radius: 10px; cursor: pointer;
+    background: var(--panel); color: var(--ink); border: 1px solid var(--tile-edge);
+  }
+  .btn-main { background: var(--accent); color: var(--accent-ink); border-color: #cc8a1f; font-weight: bold; }
+  .btn-big { font-size: 20px; padding: 13px 26px; }
+  .btn:hover { filter: brightness(1.12); }
+
+  .found-ribbon { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-height: 26px; }
+  .chip { background: #233526; color: var(--chain); border: 1px solid #35543c; border-radius: 999px; padding: 3px 11px; font-size: 14px; }
+
+  .panel {
+    position: fixed; inset: 0; z-index: 5;
+    width: min(620px, 100%); margin: 0 auto;
+    background: rgba(24, 18, 12, 0.98); border-left: 1px solid var(--tile-edge); border-right: 1px solid var(--tile-edge);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 9px; padding: 18px 26px; text-align: center; overflow-y: auto;
+  }
+  .game-title { font-size: 44px; margin: 0; letter-spacing: 4px; color: var(--accent); }
+  .tagline { font-size: 19px; margin: 0; color: var(--chain); font-style: italic; }
+  .rules { display: flex; flex-direction: column; gap: 7px; max-width: 470px; }
+  .rule { margin: 0; font-size: 14.5px; line-height: 1.4; }
+  .controls-line { font-size: 13.5px; color: var(--ink-dim); margin: 0; }
+  .over-title { font-size: 36px; margin: 0; color: var(--danger); letter-spacing: 2px; }
+  .over-score { font-size: 30px; margin: 0; color: var(--accent); font-weight: bold; }
+  .over-detail { font-size: 16.5px; margin: 0; }
+  .found-ribbon-over { max-width: 470px; }
+</style>
+</head>
+<body>
+<main id="app" aria-label="Chainspell: spell words on the letter grid; each new word must start with the last letter of the previous word"></main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

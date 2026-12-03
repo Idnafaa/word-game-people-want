@@ -1,0 +1,88 @@
+// Second half of Chainspell's word list (F to Z starters), kept in its own
+// file so each list stays short enough to proofread at a glance.
+
+export const EXTRA_WORDS = [
+  // F onward: fire, fish and friends
+  'FIEND', 'FIERCE', 'FIERY', 'FIFTEEN', 'FIFTH', 'FIFTY', 'FIGHT',
+  'FIGURE', 'FIGURES', 'FILE', 'FILES', 'FILL', 'FILLED', 'FILLER',
+  'FILLING', 'FILLS', 'FILM', 'FILMED', 'FILMING', 'FILMS', 'FILTER',
+  'FILTERS', 'FILTH', 'FILTHY', 'FIN', 'FINAL', 'FINALE', 'FINALLY',
+  'FINANCE', 'FINANCES', 'FINANCIAL', 'FINCH', 'FINCHES', 'FIND',
+  'FINDER', 'FINDERS', 'FINDING', 'FINDINGS', 'FINDS', 'FINE',
+];
+EXTRA_WORDS.push(
+  'FINED', 'FINELY', 'FINENESS', 'FINER', 'FINERY', 'FINES', 'FINEST',
+  'FINGER', 'FINGERS', 'FINICKY', 'FINING', 'FINIS', 'FINISH', 'FINISHED',
+  'FINISHER', 'FINISHES', 'FINISHING', 'FINITE', 'FINITELY', 'FINITENESS',
+  'FINITISM', 'FINITISMS', 'FINITIST', 'FINITISTS', 'FINITUDE', 'FINITUDES',
+  'FIRE', 'FIRED', 'FIREMAN', 'FIRES', 'FIREWOOD', 'FIRM', 'FIRMLY',
+  'FIRST', 'FIRSTLY', 'FIRTH', 'FIRTHS', 'FISC', 'FISCAL', 'FISCALLY',
+  'FISCALS', 'FISCHER', 'FISCHERS', 'FISCHERITE', 'FISCHERITES',
+);
+
+EXTRA_WORDS.push(
+  'GOLD', 'HOUSE', 'IGLOO', 'JUMP', 'KITE', 'LION', 'MOON', 'NEST',
+  'OCEAN', 'PIANO', 'QUEEN', 'RIVER', 'STONE', 'TIGER', 'UMBRELLA',
+  'VALLEY', 'WATER', 'YELLOW', 'ZEBRA', 'GARDEN', 'HAPPY', 'ISLAND',
+  'JUNGLE', 'KANGAROO',
+);
+EXTRA_WORDS.push(
+  'GOAT', 'HAND', 'IDEA', 'JAZZ', 'KING', 'LAMP', 'MAPLE', 'NIGHT',
+  'OLIVE', 'PENCIL', 'QUILT', 'RAIN', 'SNAKE', 'TRAIN', 'UNCLE',
+  'VIOLIN', 'WINDOW', 'YOGURT', 'ZIPPER', 'GRAPE', 'HORSE', 'IVORY',
+  'JELLY', 'KOALA',
+);
+EXTRA_WORDS.push(
+  'LEMON', 'MOUSE', 'NURSE', 'ORANGE', 'PARTY', 'QUIET', 'ROBOT',
+  'SUNNY', 'TABLE', 'UNDER', 'VASE', 'WHALE', 'YOUNG', 'ZERO',
+  'GREEN', 'HEART', 'INSECT', 'JUICE', 'KETTLE', 'LADDER', 'MAGIC',
+  'NAPKIN', 'OVEN', 'PEARL',
+);
+EXTRA_WORDS.push(
+  'QUICK', 'RADIO', 'SAND', 'TENT', 'UNITY', 'VILLAGE', 'WOLF',
+  'YARD', 'ZOO', 'GOOD', 'HILL', 'IRON', 'JOKE', 'KICK', 'LAKE',
+  'MILK', 'NOSE', 'OPEN', 'PARK', 'QUEST', 'ROAD', 'STAR', 'TIME',
+  'URBAN',
+);
+EXTRA_WORDS.push(
+  'VOICE', 'WIND', 'YARN', 'ZEST', 'GAME', 'HOME', 'INK', 'JOB',
+  'KEY', 'LEAF', 'MOLE', 'NAIL', 'OATH', 'PAGE', 'QUAIL', 'RING',
+  'SNOW', 'TREE', 'UNIT', 'VEIN', 'WAVE', 'YEAR', 'ZONE', 'GIFT',
+);
+EXTRA_WORDS.push(
+  'HAT', 'ICE', 'JAM', 'KID', 'LOG', 'MAN', 'NET', 'OWL', 'PIG',
+  'RAT', 'SUN', 'TOP', 'VAN', 'WEB', 'YAK', 'ZIP', 'GO', 'HEN',
+  'IVY', 'JET', 'KIT', 'LID', 'MUD', 'NUT', 'OX',
+);
+EXTRA_WORDS.push(
+  'POT', 'RUG', 'SIT', 'TEN', 'USE', 'VET', 'WIG', 'YEN', 'GUM',
+  'HOP', 'ICY', 'JOT', 'KEG', 'LAP', 'MOP', 'NOD', 'ODD', 'PEP',
+  'RIM', 'SAP', 'TIN', 'URN', 'VOW', 'WOK', 'YAM',
+);
+EXTRA_WORDS.push(
+  'SILVER', 'GOLDEN', 'HARBOR', 'ISLE', 'JEWEL', 'KINDLE', 'LANTERN',
+  'MEADOW', 'NECTAR', 'ORCHARD', 'PILOT', 'QUARTER', 'RIBBON', 'SADDLE',
+  'TEMPLE', 'UMPIRE', 'VELVET', 'WAGON', 'YONDER', 'ZIGZAG', 'GLADE',
+  'HAVEN', 'ISTHMUS', 'JUBILEE', 'KEEPSAKE',
+);
+EXTRA_WORDS.push(
+  'LAGOON', 'MIRROR', 'NOODLE', 'OYSTER', 'PALACE', 'QUIVER', 'RAVEN',
+  'SIEGE', 'TULIP', 'UTOPIA', 'VINE', 'WILLOW', 'YODEL', 'ZEAL',
+  'GUST', 'HYMN', 'IRIS', 'JOLT', 'KNOB', 'LINT', 'MINT', 'NIB',
+);
+EXTRA_WORDS.push(
+  'ONION', 'PLUM', 'QUAY', 'ROSE', 'SAGE', 'THORN',
+  'ULNA', 'VERVE', 'WISP', 'YEARLY', 'ZINC', 'GALE', 'HAZE',
+  'ION', 'JADE', 'KELP', 'LOOM', 'MARE', 'NAPE', 'OMEN', 'PINE',
+  'QUIP', 'RUNE', 'SURF', 'TIDE',
+);
+EXTRA_WORDS.push(
+  'OTTER', 'OTHER', 'OTTERS', 'OTHERS', 'OUGHT', 'OUNCE', 'OUR',
+  'OUT', 'OUTER', 'OUTING', 'OUTLAW', 'OUTLET', 'OUTLINE', 'OUTPUT',
+  'OUTSIDE', 'OUTWARD', 'OVAL', 'OVEN', 'OVER', 'OVERALL', 'OVERCOME',
+  'OVERDO', 'OVERDUE', 'OVERFLOW', 'OVERHEAD', 'OVERHEAR', 'OVERLAP',
+);
+
+
+EXTRA_WORDS.push('SALT', 'SAUCE', 'SAUCER', 'SAUCY');
+EXTRA_WORDS.push('PLAY', 'SPELL', 'WORD', 'TEA', 'READ', 'LEAD', 'SCORE', 'TIMER');
